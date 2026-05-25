@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Minesweeper Mobile Friendly</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <h1 id="main-title">Minesweeper</h1>
+        <nav>
+            <a href="#" id="nav-new-game" data-lang="nav_new_game">Новая игра</a>
+            <a href="#" id="nav-params" data-lang="nav_params">Параметры</a>
+            <a href="#" id="nav-help" data-lang="nav_help">Справка</a>
+            <div class="lang-dropdown">
+                <a href="#" id="nav-lang" data-lang="nav_lang">Языки</a>
+                <div class="dropdown-content" id="lang-menu">
+                    <span data-lang-set="ru">Русский</span>
+                    <span data-lang-set="en">English</span>
+                    <span data-lang-set="de">Deutsch</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Игровое поле и интерфейс -->
+    <main>
+        <div class="game-wrapper">
+            <div class="game-container">
+                <!-- Верхняя панель (счетчики и кнопка) -->
+                <div class="game-header">
+                    <div id="mines-counter" class="seven-seg">010</div>
+                    <button id="reset-btn" title="Reset"><img src="data:img/gif;base64,R0lGODlhFQAVAJEAAAAAAP//AL29vQAAACH5BAAHAP8ALAAAAAAVABUAAAJAlI+py50AoUMwWCsduBy33XXAAoaiUlZY+nBq8MKUSY9HSbtzft4X/vu1MCLhcBXRoXgyBlD5AWYmgsiUis0yCgA7" alt="smile-face"></button>
+                    <div id="timer" class="seven-seg">000</div>
+                </div>
+                <!-- Сама сетка -->
+                <div id="game-grid" class="game-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Нижняя панель (Переключатель темы и копирайт) -->
+    <footer>
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span id="theme-text">Night</span>
+        </label>
+        <div class="copyright">
+            2025 - 2026 ©<br> <a href="https://t.me/perehodformishki">Гольдфэй Андрей</a> ft. NEO EGOISTS
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Параметры -->
+    <div id="modal-params" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 data-lang="modal_param_title">Уровень</h3>
+            <div class="difficulty-options">
+                <label>
+                    <input type="radio" name="difficulty" value="beginner" checked>
+                    <span data-lang="diff_beginner">Новичок (9x9, 10 мин)</span>
+                </label>
+                <label>
+                    <input type="radio" name="difficulty" value="intermediate">
+                    <span data-lang="diff_intermediate">Любитель (16x16, 40 мин)</span>
+                </label>
+                <label>
+                    <input type="radio" name="difficulty" value="expert">
+                    <span data-lang="diff_expert">Эксперт (30x16, 99 мин)</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: Справка -->
+    <div id="modal-help" class="modal">
+        <div class="modal-content text-left">
+            <span class="close-btn">&times;</span>
+            <h3 data-lang="modal_help_title">Справка</h3>
+            <div class="help-text" id="help-content">
+                <!-- Текст вставляется через JS в зависимости от языка -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
